@@ -1,0 +1,33 @@
+<h1>My Orders</h1>
+
+<% if @orders.empty? %>
+  <p>You don't have any orders yet.</p>
+  <%= link_to 'Continue Shopping', store_index_path %>
+<% else %>
+  <table>
+    <thead>
+      <tr>
+        <th>Order #</th>
+        <th>Date</th>
+        <th>Items</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @orders.each do |order| %>
+        <tr>
+          <td><%= order.id %></td>
+          <td><%= order.created_at.strftime("%B %d, %Y") %></td>
+          <td><%= order.line_items.sum(:quantity) %></td>
+          <td>
+            <%= number_to_currency(order.line_items.sum { |item| item.price * item.quantity }, unit: "$") %>
+          </td>
+          <td><span class="order-status"><%= order.status %></span></td>
+          <td><%= link_to 'View Details', order %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

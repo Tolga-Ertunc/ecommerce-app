@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: Book
+  description: A test book
+  price: 9.99
+  image_url: book.jpg
+
+two:
+  name: Headset
+  description: A test headset
+  price: 9.99
+  image_url: headset.jpg

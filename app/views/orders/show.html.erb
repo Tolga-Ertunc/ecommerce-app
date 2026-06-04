@@ -1,0 +1,50 @@
+<p id="notice"><%= notice %></p>
+
+<h1>Order #<%= @order.id %></h1>
+
+<div class="order-details">
+  <div class="order-info">
+    <h3>Order Information</h3>
+    <p><strong>Name:</strong> <%= @order.name %></p>
+    <p><strong>Address:</strong> <%= @order.address %></p>
+    <p><strong>Email:</strong> <%= @order.email %></p>
+    <p><strong>Payment Method:</strong> <%= @order.pay_type %></p>
+    <p><strong>Order Date:</strong> <%= @order.created_at.strftime("%B %d, %Y") %></p>
+    <p><strong>Status:</strong> <span class="order-status"><%= @order.status %></span></p>
+  </div>
+  
+  <div class="order-items">
+    <h3>Order Items</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Price</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @order.line_items.each do |item| %>
+          <tr>
+            <td><%= item.product.name %></td>
+            <td><%= item.quantity %></td>
+            <td><%= number_to_currency(item.price, unit: "$") %></td>
+            <td><%= number_to_currency(item.price * item.quantity, unit: "$") %></td>
+          </tr>
+        <% end %>
+        <tr class="total">
+          <td colspan="3">Total:</td>
+          <td>
+            <%= number_to_currency(@order.line_items.sum { |item| item.price * item.quantity }, unit: "$") %>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="actions">
+  <%= link_to 'Back to Orders', orders_path %> |
+  <%= link_to 'Back to Store', store_index_path %>
+</div>

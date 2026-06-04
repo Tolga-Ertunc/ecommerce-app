@@ -1,0 +1,18 @@
+<div class="top-nav">
+  <%= link_to 'View Cart', cart_path(@cart), class: 'cart-button' if @cart %>
+  <%= link_to 'My Orders', orders_path, class: 'orders-button' %>
+</div>
+
+<h1>Product Catalog</h1>
+
+<% @products.each do |product| %>
+  <div class="product">
+    <%= image_tag(product.image_url, class: 'product-image') if product.image_url.present? %>
+    <h3><%= product.name %></h3>
+    <p><%= product.description %></p>
+    <p class="price"><%= number_to_currency(product.price, unit: "$") %></p>
+    <div class="actions">
+      <%= button_to 'Add to Cart', line_items_path(product_id: product) %>
+    </div>
+  </div>
+<% end %>

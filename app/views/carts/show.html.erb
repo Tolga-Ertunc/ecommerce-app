@@ -1,0 +1,34 @@
+<h2>Your cart</h2>
+
+<% if notice %>
+  <p id="notice"><%= notice %></p>
+<% end %>
+
+<table>
+  <tr>
+    <th>Product</th>
+    <th>Quantity</th>
+    <th>Price</th>
+    <th>Sum</th>
+  </tr>
+  
+  <% @cart.line_items.each do |item| %>
+    <tr>
+      <td><%= item.product.name %></td>
+      <td><%= item.quantity || 1 %></td>
+      <td><%= number_to_currency(item.product.price, unit: "$") %></td>
+      <td><%= number_to_currency(item.total_price, unit: "$") %></td>
+    </tr>
+  <% end %>
+  
+  <tr class="total">
+    <td colspan="3">total:</td>
+    <td><%= number_to_currency(@cart.total_price, unit: "$") %></td>
+  </tr>
+</table>
+
+<div class="actions">
+  <%= button_to 'Empty cart', @cart, method: :delete, data: { confirm: 'Are you sure?' } %>
+  <%= button_to 'Checkout', new_order_path, method: :get, class: 'checkout-button' %>
+  <%= link_to 'Continue shopping', store_index_path %>
+</div>
